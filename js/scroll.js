@@ -1,16 +1,61 @@
+// ==========================================
+// SCROLL.JS
 // Scroll Progress Bar
+// ==========================================
 
-const progressBar = document.getElementById("progress-bar");
+document.addEventListener("DOMContentLoaded", () => {
 
-window.addEventListener("scroll", () => {
+    const progressBar = document.getElementById("progress-bar");
 
-    const totalHeight =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
+    if (!progressBar) {
+        console.warn("Scroll progress bar not found.");
+        return;
+    }
 
-    const progress =
-        (window.scrollY / totalHeight) * 100;
+    let ticking = false;
 
-    progressBar.style.width = progress + "%";
+    const updateProgress = () => {
+
+        const scrollableHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        if (scrollableHeight <= 0) {
+            progressBar.style.width = "0%";
+            ticking = false;
+            return;
+        }
+
+        const progress =
+            (window.scrollY / scrollableHeight) * 100;
+
+        progressBar.style.width =
+            `${Math.min(Math.max(progress, 0), 100)}%`;
+
+        ticking = false;
+    };
+
+    // ==========================================
+    // SCROLL EVENT
+    // ==========================================
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            if (!ticking) {
+                window.requestAnimationFrame(updateProgress);
+                ticking = true;
+            }
+
+        },
+        { passive: true }
+    );
+
+    // ==========================================
+    // INITIAL STATE
+    // ==========================================
+
+    updateProgress();
 
 });

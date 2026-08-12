@@ -8,8 +8,10 @@
     <meta name="keywords" content="Mahesh M, Backend Developer, Python Developer, Java Developer, Flask, MySQL, Portfolio">
     <meta name="author" content="Mahesh M">
     <meta name="theme-color" content="#ff8c42">
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >   
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -48,7 +50,13 @@
 
     <div class="profile">
 
-        <img src="assets/images/profile.jpeg" alt="Mahesh M">
+       <img
+            src="assets/images/profile.jpeg"
+            alt="Mahesh M"
+            width="420"
+            height="420"
+            fetchpriority="high"
+        >
 
         <h3>Mahesh M</h3>
 
@@ -112,13 +120,19 @@
 
     <div class="social">
 
-        <a href="https://github.com/Iamgroot21"
-                target="_blank">
+        <a
+            href="https://github.com/Iamgroot21"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
             <i class="fab fa-github"></i>
         </a>
 
-        <a href="https://www.linkedin.com/in/mahesh-m-79b0a021b/"
-                target="_blank">
+        <a
+            href="https://www.linkedin.com/in/mahesh-m-79b0a021b/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >               
             <i class="fab fa-linkedin"></i>
         </a>
 
@@ -129,13 +143,17 @@
     </div>
 
     <button class="resume-btn">
-        <a href="assets/resume/Mahesh_Resume.pdf" download>
-            Download Resume
+        <a
+            href="assets/resume/Mahesh_Resume.pdf"
+            class="resume-btn"
+            download
+        >
+            Resume
         </a>
     </button>
 
 </aside>
-
+        
         <!-- Main Content -->
         <main class="content">
 
@@ -201,8 +219,13 @@
 
                     <div class="hero-image">
 
-                        <img src="assets/images/profile.jpeg"
-                            alt="Mahesh">
+                       <img
+                            src="assets/images/profile.jpeg"
+                            alt="Mahesh M"
+                            width="120"
+                            height="120"
+                            loading="lazy"
+                        >
 
                         <div class="floating-card card card-one">
 
@@ -232,7 +255,7 @@
 
                 <div class="stat-card card">
 
-                    <h2 class="counter" data-target="2">0</h2>
+                    <h2 class="counter" data-target="2">2</h2>
 
                     <p>Projects</p>
 
@@ -240,7 +263,7 @@
 
                 <div class="stat-card card">
 
-                    <h2 class="counter" data-target="3">0</h2>
+                    <h2 class="counter" data-target="1">1</h2>
 
                     <p>Years Learning</p>
 
@@ -248,7 +271,7 @@
 
                 <div class="stat-card card">
 
-                    <h2 class="counter" data-target="15">0</h2>
+                    <h2 class="counter" data-target="15">15</h2>
 
                     <p>Technologies</p>
 
@@ -256,7 +279,7 @@
 
                 <div class="stat-card card">
 
-                    <h2 class="counter" data-target="100">0</h2>
+                    <h2 class="counter" data-target="100">100</h2>
 
                     <p>Commitment</p>
 
@@ -526,18 +549,14 @@
 
                             <div class="project-buttons">
 
-                                <a href="#" class="btn btn-primary">
-
+                               <a
+                                    href="https://github.com/lamgroot21/QR-Code-Generator"
+                                    class="btn btn-primary"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     <i class="fab fa-github"></i>
-
                                     GitHub
-
-                                </a>
-
-                                <a href="#" class="btn btn-outline">
-
-                                    Live Demo
-
                                 </a>
 
                             </div>
@@ -677,18 +696,14 @@
 
                             <div class="project-buttons">
 
-                                <a href="#" class="btn btn-primary">
-
+                               <a
+                                    href="https://github.com/lamgroot21/OTP-Generator"
+                                    class="btn btn-primary"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     <i class="fab fa-github"></i>
-
                                     GitHub
-
-                                </a>
-
-                                <a href="#" class="btn btn-outline">
-
-                                    Live Demo
-
                                 </a>
 
                             </div>
@@ -719,7 +734,7 @@
                             <i class="fa-brands fa-python"></i>
                             <h3>Python</h3>
                             <p>Backend Development</p>
-                            <span class="skill-level advanced">Advanced</span>
+                            <span class="skill-level advanced">Developing</span>
                         </div>
 
                         <div class="skill-card card">
@@ -884,7 +899,7 @@
 
                                 <h4>LinkedIn</h4>
 
-                                <p>https://www.linkedin.com/in/mahesh-m-684762353</p>
+                                <p>https://www.linkedin.com/in/mahesh-m-79b0a021b/</p>
 
                             </div>
 
@@ -920,37 +935,48 @@
 
                     </div>
 
-                    <form class="contact-form card">
+                   <form
+                        class="contact-form card"
+                        action="https://formspree.io/f/mnpavqpg"
+                        method="POST"
+                    >
 
                         <input
                             type="text"
+                            name="name"
                             placeholder="Your Name"
-                            required>
+                            required
+                        >
 
                         <input
                             type="email"
+                            name="email"
                             placeholder="Your Email"
-                            required>
+                            required
+                        >
 
                         <input
                             type="text"
+                            name="subject"
                             placeholder="Subject"
-                            required>
+                            required
+                        >
 
                         <textarea
+                            name="message"
                             rows="6"
                             placeholder="Your Message"
-                            required></textarea>
+                            required
+                        ></textarea>
 
                         <button
                             type="submit"
-                            class="btn btn-primary">
-
+                            class="btn btn-primary"
+                        >
                             Send Message
-
                         </button>
 
-                    </form>
+                    </form>         
 
                 </div>
 
@@ -968,14 +994,21 @@
 
                     <div class="footer-social">
 
-                        <a href="https://github.com/Iamgroot21" target="_blank">
-
+                       <a
+                            href="https://github.com/Iamgroot21"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             <i class="fab fa-github"></i>
 
                         </a>
 
-                        <a href="https://www.linkedin.com/in/mahesh-m-79b0a021b/" target="_blank">
-
+                        <a
+                            href="https://www.linkedin.com/in/mahesh-m-79b0a021b/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                        
                             <i class="fab fa-linkedin"></i>
 
                         </a>
@@ -1008,7 +1041,7 @@
 
     </button>
 
-    <script src="js/main.js"></script>
+   <script src="js/main.js"></script>
     <script src="js/navigation.js"></script>
     <script src="js/scroll.js"></script>
     <script src="js/animations.js"></script>

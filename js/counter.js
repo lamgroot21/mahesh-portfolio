@@ -1,42 +1,68 @@
-const counters = document.querySelectorAll(".counter");
+// ==========================================
+// COUNTER ANIMATION
+// ==========================================
 
-const observer = new IntersectionObserver((entries) => {
+document.addEventListener("DOMContentLoaded", () => {
 
-    entries.forEach(entry => {
+    const counters = document.querySelectorAll(".counter");
 
-        if (!entry.isIntersecting) return;
+    if (!counters.length) return;
 
-        const counter = entry.target;
-        const target = +counter.dataset.target;
+    const observer = new IntersectionObserver(
+        (entries, observer) => {
 
-        let current = 0;
+            entries.forEach((entry) => {
 
-        const increment = Math.max(1, target / 40);
+                if (!entry.isIntersecting) return;
 
-        const update = () => {
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
 
-            current += increment;
+                if (Number.isNaN(target)) return;
 
-            if (current < target) {
+                let current = 0;
 
-                counter.textContent = Math.floor(current);
+                const duration = 1200;
+                const startTime = performance.now();
 
-                requestAnimationFrame(update);
+                function updateCounter(currentTime) {
 
-            } else {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
 
-                counter.textContent = target + "+";
+                    // Smooth easing
+                    const easedProgress =
+                        1 - Math.pow(1 - progress, 3);
 
-            }
+                    current = Math.floor(
+                        easedProgress * target
+                    );
 
-        };
+                    counter.textContent = current;
 
-        update();
+                    if (progress < 1) {
 
-        observer.unobserve(counter);
+                        requestAnimationFrame(updateCounter);
 
+                    } else {
+
+                        counter.textContent = `${target}+`;
+
+                    }
+                }
+
+                requestAnimationFrame(updateCounter);
+
+                observer.unobserve(counter);
+            });
+        },
+        {
+            threshold: 0.5
+        }
+    );
+
+    counters.forEach((counter) => {
+        observer.observe(counter);
     });
 
 });
-
-counters.forEach(counter => observer.observe(counter));

@@ -1,35 +1,58 @@
 // ==========================================
-// MAIN
+// MAIN.JS
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
     console.log("Portfolio Loaded Successfully");
 
-});
-const backToTop = document.getElementById("backToTop");
+    // ==========================================
+    // BACK TO TOP
+    // ==========================================
 
-window.addEventListener("scroll", () => {
+    const backToTop = document.getElementById("backToTop");
 
-    if (window.scrollY > 400) {
-
-        backToTop.classList.add("show");
-
-    } else {
-
-        backToTop.classList.remove("show");
-
+    if (!backToTop) {
+        console.warn("Back-to-top button not found.");
+        return;
     }
 
-});
+    let ticking = false;
 
-backToTop.addEventListener("click", () => {
+    const updateBackToTop = () => {
 
-    window.scrollTo({
+        if (window.scrollY > 400) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
 
-        top: 0,
+        ticking = false;
+    };
 
-        behavior: "smooth"
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            if (!ticking) {
+                window.requestAnimationFrame(updateBackToTop);
+                ticking = true;
+            }
+
+        },
+        { passive: true }
+    );
+
+    // ==========================================
+    // BACK TO TOP CLICK
+    // ==========================================
+
+    backToTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
     });
 

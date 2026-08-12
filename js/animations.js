@@ -1,23 +1,43 @@
+// ==========================================
+// ANIMATIONS.JS
 // Scroll Reveal Animation
+// ==========================================
 
-const hiddenElements =
-    document.querySelectorAll(".hidden");
+document.addEventListener("DOMContentLoaded", () => {
 
-const observer =
-    new IntersectionObserver((entries) => {
+    const hiddenElements =
+        document.querySelectorAll(".hidden");
 
-        entries.forEach((entry) => {
+    if (!hiddenElements.length) {
+        return;
+    }
 
-            if(entry.isIntersecting){
+    const observer = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (!entry.isIntersecting) {
+                    return;
+                }
 
                 entry.target.classList.add("show");
 
-            }
+                // Stop observing after the animation has triggered
+                observer.unobserve(entry.target);
 
-        });
+            });
 
-    },{
-        threshold:0.2
+        },
+        {
+            threshold: 0.15,
+
+            rootMargin: "0px 0px -50px 0px"
+        }
+    );
+
+    hiddenElements.forEach((element) => {
+        observer.observe(element);
     });
 
-hiddenElements.forEach((el)=>observer.observe(el));
+});
