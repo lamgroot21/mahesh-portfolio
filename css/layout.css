@@ -1,0 +1,217 @@
+/* =========================================================
+   LAYOUT
+   Base desktop-first structure
+   ========================================================= */
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.container {
+    display: grid;
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.content {
+    width: 100%;
+    max-width: 1500px;
+    margin-inline: auto;
+    padding: 70px clamp(24px, 5vw, 70px);
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+section {
+    position: relative;
+    padding: 100px 0;
+    width: 100%;
+}
+
+
+/* =========================================================
+   SECTION DIVIDER
+   ========================================================= */
+
+#about,
+#experience,
+#projects,
+#skills,
+#education,
+#contact {
+    position: relative;
+}
+
+
+/* =========================================================
+   STATS SECTION
+   ========================================================= */
+
+#stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+
+    width: 100%;
+    margin: 60px 0;
+}
+
+
+/* =========================================================
+   STAT CARD
+   ========================================================= */
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 180px;
+    padding: 32px;
+
+    background: rgba(24, 25, 31, 0.75);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   STAT CARD HOVER
+   ========================================================= */
+
+.stat-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 25px 50px rgba(255, 138, 61, 0.15);
+}
+
+
+/* =========================================================
+   STAT NUMBER
+   ========================================================= */
+
+.stat-card h2 {
+    margin-bottom: 12px;
+
+    font-size: 42px;
+    line-height: 1;
+
+    font-weight: 700;
+
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   STAT LABEL
+   ========================================================= */
+
+.stat-card p {
+    color: var(--text-light);
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   EDUCATION / CONTACT LAYOUT
+   ========================================================= */
+
+.education-grid,
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+
+/* =========================================================
+   PROJECT SHOWCASE
+   ========================================================= */
+
+.project-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+
+/* =========================================================
+   SKILLS GRID
+   ========================================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================================
+   GLOBAL MEDIA SAFETY
+   Prevent accidental horizontal overflow
+   ========================================================= */
+
+img,
+video,
+svg {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   TABLET / MOBILE SECTION DIVIDERS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    #about,
+    #experience,
+    #projects,
+    #skills,
+    #education,
+    #contact {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+}

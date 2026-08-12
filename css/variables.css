@@ -1,0 +1,53 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+:root{
+
+    /* Background */
+
+    --bg:#0B0B0F;
+
+    --surface:#121217;
+
+    --surface-2:#1B1C22;
+
+    --card:#18191F;
+
+    /* Accent */
+
+    --primary:#FF8A3D;
+
+    --primary-light:#FFA867;
+
+    --primary-dark:#E86A17;
+
+    /* Text */
+
+    --white:#FFFFFF;
+
+    --text:#EAEAEA;
+
+    --text-light:#B5B5B5;
+
+    /* Border */
+
+    --border:#2D2F36;
+
+    /* Radius */
+
+    --radius-sm:12px;
+
+    --radius:20px;
+
+    --radius-lg:30px;
+
+    /* Shadow */
+
+    --shadow:
+
+    0 20px 50px rgba(0,0,0,.35);
+
+    /* Transition */
+
+    --transition:.35s ease;
+}
